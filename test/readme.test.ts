@@ -40,7 +40,6 @@ describe('README (AC20)', () => {
   });
 
   it('holds no internal details anywhere in the repo', () => {
-    // This file is left out of the search: it has to spell the patterns.
     const denied = [
       new RegExp(['K', 'IL-\\d+'].join(''), 'i'),
       new RegExp(['taran', 'tino'].join(''), 'i'),

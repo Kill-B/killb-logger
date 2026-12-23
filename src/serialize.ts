@@ -3,7 +3,6 @@ export const CIRCULAR = '[Circular]';
 export const MAX_DEPTH_REACHED = '[Max Depth]';
 const MAX_DEPTH = 32;
 
-/** A key is masked when its name contains one of these words, ignoring case. */
 export const DEFAULT_MASKED_WORDS: readonly string[] = Object.freeze([
   'password',
   'passwd',
@@ -34,14 +33,9 @@ export type Json = null | boolean | number | string | Json[] | { [key: string]: 
 type JsonObject = { [key: string]: Json };
 
 function define(target: JsonObject, key: string, value: Json): void {
-  // defineProperty, not assignment: a "__proto__" key must stay a plain property.
   Object.defineProperty(target, key, { value, enumerable: true, writable: true, configurable: true });
 }
 
-/**
- * Turns any value into a masked, JSON-safe clone. It never throws: whatever can't be read becomes REDACTED,
- * a reference back to an ancestor becomes CIRCULAR, and values JSON can't represent become text.
- */
 export class Serializer {
   readonly #words: readonly string[];
 
@@ -65,7 +59,6 @@ export class Serializer {
     return this.#walk(value, [], 0);
   }
 
-  /** The `message` of a Cloud Logging line, from the original first argument and its safe clone. */
   messageOf(args: readonly unknown[], safeFirst: Json | undefined): string {
     if (args.length === 0) return '';
     const first = args[0];
@@ -123,7 +116,6 @@ export class Serializer {
     }
   }
 
-  /** Entries are [key, value] or [key, undefined, owner]: an owner means the value is read lazily, so a throwing getter only redacts its own key. */
   #entries(entries: readonly (readonly unknown[])[], path: readonly object[], depth: number): JsonObject {
     const out: JsonObject = {};
     for (const entry of entries) {
@@ -159,7 +151,6 @@ export class Serializer {
     const toJSON = (error as { toJSON?: unknown }).toJSON;
     let extra: Json | undefined;
     if (typeof toJSON === 'function') {
-      // An error that describes itself (axios does) is trusted for its shape, not for its secrets: the result is walked and masked.
       try {
         extra = this.#walk(toJSON.call(error), path, depth + 1);
       } catch {

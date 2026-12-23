@@ -2,8 +2,6 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, renameSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Packs the package as npm would publish it, installs the tarball into each consumer project here, and runs its test.
-// Usage: node test/consumers/run.ts [fixture…]
 const here = import.meta.dirname;
 const root = join(here, '..', '..');
 const only = process.argv.slice(2);

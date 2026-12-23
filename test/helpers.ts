@@ -10,9 +10,7 @@ export interface CloudLine {
 export interface Captured {
   stdout: CloudLine[];
   stderr: CloudLine[];
-  /** Every Cloud Logging line, in write order. */
   lines: CloudLine[];
-  /** Pretty terminal lines (tslog), in write order. */
   pretty: string[];
 }
 
@@ -21,10 +19,6 @@ const CLOUD_KEY = '"logging.googleapis.com/sourceLocation"';
 
 type Write = typeof process.stdout.write;
 
-/**
- * Captures what the logger writes while `fn` runs: Cloud Logging JSON lines per stream and pretty lines.
- * Anything else (the test runner's own output) passes through untouched.
- */
 export async function capture(fn: () => unknown): Promise<Captured> {
   const captured: Captured = { stdout: [], stderr: [], lines: [], pretty: [] };
   const originals: Record<'stdout' | 'stderr', Write> = {
@@ -69,7 +63,6 @@ export async function capture(fn: () => unknown): Promise<Captured> {
   return captured;
 }
 
-/** The line number of the code that calls this function. */
 export function callerLine(): number {
   const frame = new Error().stack?.split('\n')[2] ?? '';
   return Number(/:(\d+):\d+\)?$/.exec(frame)?.[1] ?? -1);

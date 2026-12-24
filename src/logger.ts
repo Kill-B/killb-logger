@@ -9,22 +9,16 @@ import { GcpLoggingTransport, type LogRecord, type Transport } from './transport
 
 export interface TransportSettings {
   provider: 'gcpLogging';
-  /** Lowest level this transport writes. Default `'silly'`. */
   minLevel?: LogLevel;
-  /** The transport writes only when this is `true`. */
   enabled?: boolean;
   options?: { projectId?: string };
 }
 
 export interface LoggerSettings {
   name: string;
-  /** Lowest level written to the pretty terminal output. Transports use their own `minLevel`. Default `'silly'`. */
   minLevel?: LogLevel;
-  /** Show the request id in the pretty terminal output. Default `true`. */
   displayRequestId?: boolean;
-  /** Turn off the pretty terminal output. Transports still write. Default `false`. */
   suppressStdOutput?: boolean;
-  /** Words added to the default masked words. A key containing any of them, ignoring case, is masked. */
   mask?: { keys?: string[] };
   transports?: TransportSettings[];
 }
@@ -82,10 +76,6 @@ export class Logger {
     this.#emit('fatal', args, this.fatal);
   }
 
-  // The context methods are arrow properties so they keep working when passed around unbound,
-  // as in `app.use(logger.setContextMiddleware)`.
-
-  /** Express-style middleware: runs the rest of the request in its own context, with the incoming trace id. */
   setContextMiddleware = (
     req: { headers: Record<string, string | string[] | undefined> },
     res: unknown,
@@ -95,18 +85,14 @@ export class Logger {
     runInContext(next, { traceId: traceIdFromHeaders(req?.headers as Headers | undefined) });
   };
 
-  /** Runs `fn` in a new context that starts with the current request id and trace id. */
   setContextBlock = <T>(fn: () => T): T => runInContext(fn);
 
-  /** Runs `fn` in a new context that starts with the current request id and trace id, across awaits. */
   setAsyncContextBlock = <T>(fn: () => Promise<T>): Promise<T> => runInContext(fn);
 
-  /** Sets the request id of the current context. Outside a context, or with an empty value, it does nothing. */
   setRequestId = (id?: string): void => {
     setContextRequestId(typeof id === 'string' ? id : undefined);
   };
 
-  /** The request id of the current context, or `undefined` outside one. */
   getRequestId = (): string | undefined => currentContext()?.requestId;
 
   #emit(level: LogLevel, args: unknown[], skip: (...args: never[]) => unknown): void {
@@ -135,11 +121,11 @@ export class Logger {
         try {
           sink.write(record);
         } catch {
-          // A failing sink must not break the caller or the other sinks.
+          continue;
         }
       }
     } catch {
-      // Logging never throws into the code that logs.
+      return;
     }
   }
 

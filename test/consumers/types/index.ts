@@ -1,7 +1,6 @@
 import type { IncomingHttpHeaders } from 'node:http';
 import { Logger, type LoggerSettings, type LogLevel, type TransportSettings } from '@killb/logger';
 
-// The handler shape Express accepts, written out so no @types/express is needed.
 type ExpressHandler = (
   req: { headers: IncomingHttpHeaders; method?: string; url?: string },
   res: { statusCode: number },

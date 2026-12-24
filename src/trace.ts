@@ -30,7 +30,6 @@ export function traceIdFromCloudTraceContext(value: string | undefined): string 
   return traceId === ZERO_TRACE_ID ? undefined : traceId;
 }
 
-/** `traceparent` wins; a missing or malformed one falls back to `X-Cloud-Trace-Context`. Never throws. */
 export function traceIdFromHeaders(headers: unknown): string | undefined {
   try {
     if (!headers || typeof headers !== 'object') return undefined;

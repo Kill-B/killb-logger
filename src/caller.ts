@@ -51,7 +51,6 @@ const maps = new Map<string, LoadedMap | null>();
 const MAPPING_URL = /\/\/[#@] sourceMappingURL=(\S+)\s*$/;
 const DATA_URL = /^data:application\/json;(?:charset=utf-8;)?base64,/;
 
-/** Reads the compiled file's own source map, so positions map back without `--enable-source-maps`. Cached per file. */
 function loadMap(path: string): LoadedMap | undefined {
   const cached = maps.get(path);
   if (cached !== undefined) return cached ?? undefined;
@@ -75,10 +74,9 @@ function loadMap(path: string): LoadedMap | undefined {
   return loaded ?? undefined;
 }
 
-/** Maps a compiled position back to its source when the compiled file has a source map. */
 function original(file: string, line: number, column: number): Origin | undefined {
   try {
-    if (findSourceMap(file) ?? findSourceMap(toPath(file))) return undefined; // The runtime already mapped the stack.
+    if (findSourceMap(file) ?? findSourceMap(toPath(file))) return undefined;
     const path = toPath(file);
     if (!isAbsolute(path)) return undefined;
     const loaded = loadMap(path);
@@ -95,7 +93,6 @@ function original(file: string, line: number, column: number): Origin | undefine
   }
 }
 
-/** The location of the code that called `skip`. Never throws. */
 export function callerLocation(skip: (...args: never[]) => unknown): SourceLocation {
   const limit = Error.stackTraceLimit;
   try {

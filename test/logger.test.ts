@@ -6,7 +6,6 @@ import { callerLine, capture } from './helpers.ts';
 
 const LEVELS: LogLevel[] = ['silly', 'trace', 'debug', 'info', 'warn', 'error', 'fatal'];
 
-// The settings an API service and a jobs service pass, with the production values (AC4).
 const isTestEnv = false;
 const apiSettings: LoggerSettings = {
   name: 'core_api',

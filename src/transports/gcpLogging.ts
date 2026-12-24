@@ -28,7 +28,6 @@ const processWriter: Writer = (stream, line) => {
   (stream === 'stderr' ? process.stderr : process.stdout).write(line);
 };
 
-/** One JSON line per log call, in the shape Cloud Logging lifts into a structured entry. */
 export class GcpLoggingTransport implements Transport {
   readonly minLevel: LogLevel;
   readonly #projectId: string | undefined;

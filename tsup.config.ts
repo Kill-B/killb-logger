@@ -7,7 +7,6 @@ export default defineConfig({
   clean: true,
   platform: 'node',
   target: 'node22',
-  // tslog 5 ships only ESM; bundling it gives CommonJS consumers (and Jest's module loader) a plain require().
   noExternal: ['tslog'],
   splitting: false,
   sourcemap: false,

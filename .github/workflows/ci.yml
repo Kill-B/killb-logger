@@ -33,8 +33,6 @@ jobs:
       - run: npm run build
       - run: npm test
 
-  # Installs the packed tarball into CommonJS, ESM, Jest 29, Jest 30 and type-check projects, on the oldest and newest
-  # supported Node.js lines.
   consumers:
     runs-on: ubuntu-latest
     timeout-minutes: 15

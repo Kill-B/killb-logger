@@ -68,11 +68,11 @@
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@killb/code-style": "1.1.2",
-    "@types/node": "22.20.7",
+    "@types/node": "22.20.8",
     "eslint": "9.39.5",
-    "prettier": "3.9.10",
+    "prettier": "3.10.3",
     "semantic-release": "25.0.9",
-    "tslog": "5.5.0",
+    "tslog": "5.5.1",
     "tsup": "9.0.0",
     "typescript": "5.9.3"
   }
